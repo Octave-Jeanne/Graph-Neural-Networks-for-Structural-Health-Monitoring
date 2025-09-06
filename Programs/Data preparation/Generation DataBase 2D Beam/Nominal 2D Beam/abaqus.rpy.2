@@ -1,0 +1,118 @@
+# -*- coding: mbcs -*-
+#
+# Abaqus/CAE Release 2016.HF2 replay file
+# Internal Version: 2016_01_20-01.35.00 126859
+# Run by octav on Wed Apr 24 09:44:47 2024
+#
+
+# from driverUtils import executeOnCaeGraphicsStartup
+# executeOnCaeGraphicsStartup()
+#: Executing "onCaeGraphicsStartup()" in the site directory ...
+#: Abaqus Error: Execution of "onCaeGraphicsStartup()" in the site directory failed.
+#:   File "C:\Program Files\Dassault Systemes\SimulationServices\V6R2016x\win_b64\SMA\site\graphicsConfig.env", line 387, in onCaeGraphicsStartup
+#:     elif glRenderer[32] == "Mobile Intel(R) 4 Series Express":
+#: IndexError: string index out of range
+#: 
+#: This error may have occurred due to a change to the Abaqus Scripting
+#: Interface. Please see the Abaqus Scripting Manual for the details of
+#: these changes. Also see the "Example environment files" section of 
+#: the Abaqus Site Guide for up-to-date examples of common tasks in the
+#: environment file.
+from abaqus import *
+from abaqusConstants import *
+session.Viewport(name='Viewport: 1', origin=(0.0, 0.0), width=159.524993896484, 
+    height=99.6749954223633)
+session.viewports['Viewport: 1'].makeCurrent()
+session.viewports['Viewport: 1'].maximize()
+from caeModules import *
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
+openMdb('Nominal2DBeam.cae')
+#: The model database "C:\Users\octav\Documents\Cours\M1-MIP\Stage\Travail de stage\Generation DataBase 2D Beam\Nominal 2D Beam\Nominal2DBeam.cae" has been opened.
+session.viewports['Viewport: 1'].setValues(displayedObject=None)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=ON)
+p = mdb.models['Model-1'].parts['Nominal Beam']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+a = mdb.models['Model-1'].rootAssembly
+session.viewports['Viewport: 1'].setValues(displayedObject=a)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(
+    optimizationTasks=OFF, geometricRestrictions=OFF, stopConditions=OFF)
+mdb.Job(name='Nominal_job', model='Model-1', description='', type=ANALYSIS, 
+    atTime=None, waitMinutes=0, waitHours=0, queue=None, memory=90, 
+    memoryUnits=PERCENTAGE, getMemoryFromAnalysis=True, 
+    explicitPrecision=SINGLE, nodalOutputPrecision=SINGLE, echoPrint=OFF, 
+    modelPrint=OFF, contactPrint=OFF, historyPrint=OFF, userSubroutine='', 
+    scratch='', resultsFormat=ODB, multiprocessingMode=DEFAULT, numCpus=1, 
+    numGPUs=0)
+mdb.jobs['Nominal_job'].submit(consistencyChecking=OFF)
+#: The job input file "Nominal_job.inp" has been submitted for analysis.
+#: Job Nominal_job: Analysis Input File Processor completed successfully.
+#: Job Nominal_job: Abaqus/Standard completed successfully.
+#: Job Nominal_job completed successfully. 
+session.viewports['Viewport: 1'].setValues(displayedObject=None)
+odb = session.mdbData['Model-1']
+session.viewports['Viewport: 1'].setValues(displayedObject=odb)
+session.viewports['Viewport: 1'].odbDisplay.display.setValues(plotState=(
+    CONTOURS_ON_DEF, ))
+session.viewports['Viewport: 1'].odbDisplay.display.setValues(plotState=(
+    UNDEFORMED, ))
+session.viewports['Viewport: 1'].odbDisplay.display.setValues(plotState=(
+    DEFORMED, ))
+session.viewports['Viewport: 1'].odbDisplay.display.setValues(plotState=(
+    UNDEFORMED, ))
+session.viewports['Viewport: 1'].odbDisplay.display.setValues(plotState=(
+    CONTOURS_ON_DEF, ))
+p = mdb.models['Model-1'].parts['Nominal Beam']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+session.viewports['Viewport: 1'].partDisplay.setValues(sectionAssignments=ON, 
+    engineeringFeatures=ON)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=OFF)
+a = mdb.models['Model-1'].rootAssembly
+session.viewports['Viewport: 1'].setValues(displayedObject=a)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(
+    adaptiveMeshConstraints=ON)
+mdb.models['Model-1'].StaticStep(name='Step-2', previous='Static load')
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(step='Step-2')
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(interactions=ON, 
+    constraints=ON, connectors=ON, engineeringFeatures=ON, 
+    adaptiveMeshConstraints=OFF)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(loads=ON, bcs=ON, 
+    predefinedFields=ON, interactions=OFF, constraints=OFF, 
+    engineeringFeatures=OFF)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(step='Static load')
+mdb.models['Model-1'].loads['Force'].setValues(amplitude='Amp-1', 
+    distributionType=UNIFORM, field='')
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(loads=OFF, bcs=OFF, 
+    predefinedFields=OFF, connectors=OFF)
+mdb.Job(name='job_test', model='Model-1', description='', type=ANALYSIS, 
+    atTime=None, waitMinutes=0, waitHours=0, queue=None, memory=90, 
+    memoryUnits=PERCENTAGE, getMemoryFromAnalysis=True, 
+    explicitPrecision=SINGLE, nodalOutputPrecision=SINGLE, echoPrint=OFF, 
+    modelPrint=OFF, contactPrint=OFF, historyPrint=OFF, userSubroutine='', 
+    scratch='', resultsFormat=ODB, multiprocessingMode=DEFAULT, numCpus=1, 
+    numGPUs=0)
+mdb.jobs['job_test'].submit(consistencyChecking=OFF)
+#: The job input file "job_test.inp" has been submitted for analysis.
+#: Job job_test: Analysis Input File Processor completed successfully.
+#: Job job_test: Abaqus/Standard completed successfully.
+#: Job job_test completed successfully. 
+session.viewports['Viewport: 1'].setValues(
+    displayedObject=session.mdbData['Model-1'])
+odb = session.mdbData['Model-1']
+session.viewports['Viewport: 1'].setValues(displayedObject=odb)
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step='Static load')
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step='Static load')
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.display.setValues(plotState=(
+    CONTOURS_ON_DEF, ))
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )
+session.viewports['Viewport: 1'].odbDisplay.setFrame(step=2, frame=0 )

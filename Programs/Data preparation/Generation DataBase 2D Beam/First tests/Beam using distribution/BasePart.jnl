@@ -1,0 +1,62 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Model-1'].ConstrainedSketch(name='__profile__', sheetSize=200.0)
+mdb.models['Model-1'].sketches['__profile__'].rectangle(point1=(-30.0, -10.0), 
+    point2=(28.75, 20.0))
+mdb.models['Model-1'].sketches['__profile__'].ObliqueDimension(textPoint=(
+    -15.1473274230957, 27.7808418273926), value=58.75, vertex1=
+    mdb.models['Model-1'].sketches['__profile__'].vertices[1], vertex2=
+    mdb.models['Model-1'].sketches['__profile__'].vertices[2])
+mdb.models['Model-1'].sketches['__profile__'].ObliqueDimension(textPoint=(
+    -40.6721878051758, 7.15469360351563), value=30.0, vertex1=
+    mdb.models['Model-1'].sketches['__profile__'].vertices[0], vertex2=
+    mdb.models['Model-1'].sketches['__profile__'].vertices[1])
+mdb.models['Model-1'].sketches['__profile__'].dimensions[1].setValues(value=2)
+mdb.models['Model-1'].sketches['__profile__'].dimensions[0].setValues(value=10)
+mdb.models['Model-1'].sketches['__profile__'].dragEntity(entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[3], points=((
+    22.6321983337402, 20.0), (22.5, 20.0), (17.5, 18.75), (15.0, 18.75), (
+    13.75, 17.5), (13.75, 16.25), (11.25, 13.75), (10.0, 12.5), (5.0, 8.75), (
+    0.0, 6.25), (-1.25, 5.0), (-1.25, 5.0), (-1.25, 3.75), (0.0, 3.75), (0.0, 
+    3.75), (0.0, 2.5), (0.0, 2.5), (0.0, 1.25), (1.25, 1.25), (2.5, 1.25), (
+    2.5, 5.0), (2.5, 5.0), (3.75, 3.75), (3.75, 2.5), (3.75, 2.5)))
+mdb.models['Model-1'].sketches['__profile__'].dragEntity(entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[2], points=((18.75, 
+    1.55776262283325), (18.75, 1.25), (10.0, 1.25), (5.0, 1.25), (3.75, 1.25), 
+    (2.5, 1.25), (2.5, 1.25), (2.5, 1.25), (1.25, 1.25), (0.0, 1.25)))
+mdb.models['Model-1'].sketches['__profile__'].dragEntity(entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[5], points=((
+    1.50617361068726, 0.5), (1.25, 0.584329128265381), (1.25, 0.0), (1.25, 
+    0.0)))
+mdb.models['Model-1'].sketches['__profile__'].FixedConstraint(entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[2])
+mdb.models['Model-1'].sketches['__profile__'].delete(objectList=(
+    mdb.models['Model-1'].sketches['__profile__'].constraints[23], ))
+mdb.models['Model-1'].sketches['__profile__'].HorizontalConstraint(entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[3])
+mdb.models['Model-1'].sketches['__profile__'].VerticalConstraint(entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[2])
+mdb.models['Model-1'].sketches['__profile__'].FixedConstraint(entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[2])
+mdb.models['Model-1'].sketches['__profile__'].delete(objectList=(
+    mdb.models['Model-1'].sketches['__profile__'].constraints[25], ))
+mdb.models['Model-1'].sketches['__profile__'].FixedConstraint(entity=
+    mdb.models['Model-1'].sketches['__profile__'].vertices[0])
+mdb.models['Model-1'].Part(dimensionality=TWO_D_PLANAR, name='Part-1', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].parts['Part-1'].BaseShell(sketch=
+    mdb.models['Model-1'].sketches['__profile__'])
+del mdb.models['Model-1'].sketches['__profile__']
+# Save by octav on 2024_04_18-14.40.57; build 2016.HF2 2016_01_20-01.35.00 126859

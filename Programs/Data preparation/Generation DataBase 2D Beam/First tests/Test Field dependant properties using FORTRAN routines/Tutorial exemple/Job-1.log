@@ -1,0 +1,12 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB Job-1
+Abaqus 3DEXPERIENCE R2016x HotFix 2
+Abaqus License Manager checked out the following licenses:
+Abaqus/Standard checked out 5 tokens from Flexnet server localhost.
+<1019 out of 1024 licenses remain available>.
+Begin Compiling Abaqus/Standard User Subroutines
+04/19/24 11:21:07
+'ifort' n'est pas reconnu en tant que commande interne
+ou externe, un programme ex‚cutable ou un fichier de commandes.
+Abaqus Error: Problem during compilation - C:\Users\octav\Documents\Cours\M1-MIP\Stage\Travail de stage\Generation DataBase 2D Beam\Test Field dependant properties using FORTRAN routines\Tutorial exemple\USDFLD_tutorialExemple.for
+Abaqus/Analysis exited with errors

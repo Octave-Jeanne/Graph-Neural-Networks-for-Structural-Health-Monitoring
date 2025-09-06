@@ -1,0 +1,7 @@
+data_module:
+  database_path : '/teamspace/studios/data-generation-for-model-v6/Graph_database'
+  ratio_test : 0.1
+  ratio_eval : 0.1
+  seed : 42
+  #data_module_saving_folder_path : Completed in the program to create the data_module
+

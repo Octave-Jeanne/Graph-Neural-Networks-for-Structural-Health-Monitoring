@@ -1,0 +1,146 @@
+train_run:
+  #train_run_name: Depends on the context where train_run is called
+  #train_runs_folder_path: Depends on the context where train_run is called
+  #train_run_folder_path : runs_folder_path / run_name
+data:
+  batch_size: 20
+
+trainer_parameters:
+  log_every_n_steps: 1
+  val_check_interval: 1.0
+  num_sanity_val_steps: -1
+
+model_module:
+
+  track_input: True
+  track_ground_truth: True
+  track_prediction: True 
+  track_error: True 
+  
+  track_parameters: False
+  track_gradients: True
+  track_dirichlet_energy: True
+
+  model:
+    activation_name: 'SiLU'
+    activation_scaling_parameter: 1
+    #model_saving_folder_path: Training run folder path / Model
+
+    node_latent_space_size: 50
+    encoder:
+      fcnn_depth: 4
+      number_node_features_input_graph: 2
+
+    processor:
+      shared_weights : True
+      passes_number: 4
+      meta_layer:
+        passes_number: 1
+        edge_update:
+          fcnn_depth: 4
+        node_update:
+          fcnn_depth: 4
+
+    decoder:
+      fcnn_depth: 4
+      number_edge_features_output_graph: 1
+
+    
+  metric_module:
+    epoch_wise_metrics:
+
+      avg_train_loss:
+        track: False
+
+      avg_validation_loss:
+        track: False
+
+      progress:
+        track: False
+        train_loss_sequence_length: 20
+        #progress_default_value: Progress threshold
+
+
+      generalization_loss:
+        track: False
+
+      generalization_loss_progress_ratio:
+        track: False
+        #generalization_loss_progress_ratio_default_value: generalization_loss_progress_ratio_default_value threshold
+
+
+      
+
+    loss:
+      track: False
+
+    error_metrics:
+      Graph_mse: 
+        weight : 1
+        track: False
+    
+    regularization_metrics:
+      LP_regularization : 
+        p : 1
+        weight : 0
+        track: False
+
+    #metric_module_folder_path: Training run folder path / Metrics
+    
+
+  visualisation_module:
+    #visualisation_saving_folder_path: Training run folder path / Visualisation
+    #model_recap_folder_path: Training run folder path / Model
+    max_visualisation_epoch_wait: 150
+    min_visualisation_epoch_wait: 50
+    scale_visualisation_epoch_wait: 3
+
+  optimizer:
+    learning_rate: 0.23085866690300233
+    beta_1: 0.7550927545501708
+    beta_2: 0.1246549071496257
+    epsilon: 0.011229019912100702
+
+callback:
+  saving_callbacks:
+    validation_loss:
+      save_top_k : 1
+      save_last: 'save_last'
+      verbose: True
+      monitor: "validation_loss"
+      #dirpath: Training run folder / Saved_models
+      file_name: "Saved_model_epoch_{epoch}_loss_{validation_loss:.4f}"
+      Take_into_account: True
+
+  stop_callbacks:
+    progress:
+      monitor: 'progress'
+      divergence_threshold: 1
+      mode: "max"
+      patience: "infinit"
+      verbose: True
+      Take_into_account: False
+
+    generalization_loss:
+      monitor: 'generalization_loss'
+      divergence_threshold: 500
+      patience: "infinit"
+      verbose: True
+      Take_into_account: False
+
+    generalization_loss_progress_ratio:
+      monitor: 'generalization_loss_progress_ratio'
+      divergence_threshold: 10
+      patience: "infinit"
+      verbose: True
+      Take_into_account: False
+
+    validation_loss:
+      monitor: 'validation_loss'
+      patience: "infinit"
+      verbose: True
+      Take_into_account: True
+
+    max_epochs: 5000
+
+

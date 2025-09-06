@@ -1,0 +1,22 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB jobtest
+Abaqus 3DEXPERIENCE R2016x HotFix 2
+Abaqus License Manager checked out the following licenses:
+Abaqus/Standard checked out 5 tokens from Flexnet server localhost.
+<1019 out of 1024 licenses remain available>.
+Begin Analysis Input File Processor
+6/10/2024 10:30:15 AM
+Run pre.exe
+6/10/2024 10:30:18 AM
+End Analysis Input File Processor
+Begin Abaqus/Standard Analysis
+6/10/2024 10:30:18 AM
+Run standard.exe
+6/10/2024 10:30:21 AM
+End Abaqus/Standard Analysis
+Begin MFS->SFS and SIM cleanup
+6/10/2024 10:30:21 AM
+Run SMASimUtility.exe
+6/10/2024 10:30:21 AM
+End MFS->SFS and SIM cleanup
+Abaqus JOB jobtest COMPLETED
